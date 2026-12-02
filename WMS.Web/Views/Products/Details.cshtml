@@ -1,0 +1,335 @@
+﻿
+@model WMS.Entities.Products.Product
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["ProductDetails"];
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@Localizer["ProductDetails"]</h2>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="StockAdjustments"
+               asp-action="Create"
+               asp-route-productId="@Model.Id"
+               asp-route-adjustmentType="AdjustmentIn"
+               class="btn btn-success">
+
+                <i class="bi bi-box-seam"></i>
+                @Localizer["Restock"]
+
+            </a>
+
+            <a asp-controller="Products"
+               asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                <i class="bi bi-pencil-square"></i>
+                @Localizer["Edit"]
+            </a>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i>
+                @Localizer["BackToProducts"]
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">@Localizer["GeneralInformation"]</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["ProductNumber"]</label>
+                    <div class="fw-semibold">@Model.ProductNumber</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["ProductName"]</label>
+                    <div class="fw-semibold">@Model.Name</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["Barcode"]</label>
+                    <div class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Barcode) ? "-" : Model.Barcode)
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["Category"]</label>
+                    <div class="fw-semibold">@Model.Category?.Name</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["ProductType"]</label>
+                    <div class="fw-semibold">@Model.ProductType?.Name</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["Status"]</label>
+                    <div>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">@Localizer["Active"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["PurchasePrice"]</label>
+                    <div class="fw-semibold">@Model.PurchasePrice.ToString("N2")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["SalePrice"]</label>
+                    <div class="fw-semibold">@Model.SalePrice.ToString("N2")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted">@Localizer["CreatedAt"]</label>
+                    <div class="fw-semibold">@Model.CreatedAt.ToString("yyyy-MM-dd")</div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label text-muted">@Localizer["Description"]</label>
+                    <div class="border rounded p-3 bg-light">
+                        @(string.IsNullOrWhiteSpace(Model.Description)
+                            ? Localizer["NoDescriptionAvailable"].Value
+                            : Model.Description)
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header bg-white">
+            <h5 class="mb-0">@Localizer["ProductImages"]</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["ImageUploadError"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ImageUploadError"]
+                </div>
+            }
+
+            @if (TempData["ImageUploadSuccess"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle"></i>
+                    @TempData["ImageUploadSuccess"]
+                </div>
+            }
+
+            <form asp-controller="Products"
+                  asp-action="UploadImages"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="ProductId"
+                       value="@Model.Id" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        @Localizer["SelectProductImages"]
+                    </label>
+
+                    <input type="file"
+                           name="Images"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,.webp"
+                           multiple
+                           required />
+
+                    <small class="text-muted">
+                        @Localizer["AllowedImageFormats"]
+                        @Localizer["MaximumSizePerImage"]
+                    </small>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-cloud-upload"></i>
+                    @Localizer["UploadImages"]
+                </button>
+
+            </form>
+
+            <hr class="my-4" />
+
+            <h6 class="mb-3">@Localizer["UploadedImages"]</h6>
+
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                <div class="row g-3">
+
+                    @foreach (var image in Model.Images)
+                    {
+                        <div class="col-md-3 col-sm-6">
+
+                            <div class="card h-100 shadow-sm">
+
+                                <div class="bg-white w-100">
+                                    <img src="@image.ImagePath"
+                                         alt="@Localizer["ProductImage"]"
+                                         class="w-100 d-block"
+                                         style="height: auto; object-fit: contain;" />
+                                </div>
+
+                                <div class="card-body text-center">
+
+                                    @if (image.IsPrimary)
+                                    {
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-star-fill"></i>
+                                            @Localizer["PrimaryImage"]
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary mb-2">
+                                            @Localizer["AdditionalImage"]
+                                        </span>
+
+                                        <form asp-controller="Products"
+                                              asp-action="SetPrimaryImage"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="productId"
+                                                   value="@Model.Id" />
+
+                                            <input type="hidden"
+                                                   name="imageId"
+                                                   value="@image.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-success btn-sm w-100 mt-2">
+
+                                                <i class="bi bi-star"></i>
+                                                @Localizer["SetAsPrimary"]
+
+                                            </button>
+
+                                        </form>
+                                    }
+
+                                    <hr class="my-3" />
+
+                                    <form asp-controller="Products"
+                                          asp-action="UpdateImageDescription"
+                                          method="post"
+                                          class="text-start">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="productId"
+                                               value="@Model.Id" />
+
+                                        <input type="hidden"
+                                               name="imageId"
+                                               value="@image.Id" />
+
+                                        <div class="mb-2">
+
+                                            <label class="form-label fw-semibold">
+                                                @Localizer["ImageDescription"]
+                                            </label>
+
+                                            <textarea name="description"
+                                                      class="form-control"
+                                                      rows="3"
+                                                      maxlength="500"
+                                                      placeholder="@Localizer["EnterImageDescription"]">@image.Description</textarea>
+
+                                            <small class="text-muted">
+                                                @Localizer["Maximum500Characters"]
+                                            </small>
+
+                                        </div>
+
+                                        <button type="submit"
+                                                class="btn btn-outline-primary btn-sm w-100">
+
+                                            <i class="bi bi-save"></i>
+                                            @Localizer["SaveDescription"]
+
+                                        </button>
+
+                                    </form>
+
+                                    <form asp-controller="Products"
+                                          asp-action="DeleteImage"
+                                          method="post"
+                                          onsubmit="return confirm('@Localizer["ConfirmDeleteImage"]');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="productId"
+                                               value="@Model.Id" />
+
+                                        <input type="hidden"
+                                               name="imageId"
+                                               value="@image.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm w-100 mt-2">
+
+                                            <i class="bi bi-trash"></i>
+                                            @Localizer["DeleteImage"]
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border text-center mb-0">
+                    @Localizer["NoProductImagesUploaded"]
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

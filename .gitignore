@@ -1,0 +1,81 @@
+
+# ==========================================
+# Visual Studio
+# ==========================================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+# ==========================================
+# .NET Build Results
+# ==========================================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+
+# ==========================================
+# IDE and Editor Cache
+# ==========================================
+.vscode/
+_ReSharper*/
+*.cache
+
+# ==========================================
+# Sensitive Configuration Files
+# ==========================================
+appsettings.json
+appsettings.Development.json
+appsettings.*.json
+
+# Allow a safe example configuration file
+!appsettings.example.json
+
+# ==========================================
+# User Secrets
+# ==========================================
+secrets.json
+
+# ==========================================
+# Local Database Files
+# ==========================================
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+logs/
+
+# ==========================================
+# NuGet Packages
+# ==========================================
+*.nupkg
+*.snupkg
+
+# ==========================================
+# Operating System Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.temp
+*.bak
+*.old

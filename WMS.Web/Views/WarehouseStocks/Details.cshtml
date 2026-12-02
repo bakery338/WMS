@@ -1,0 +1,255 @@
+﻿
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@model WMS.Web.ViewModels.WarehouseStocks.WarehouseStockDetailsViewModel
+
+@{
+    ViewData["Title"] = Localizer["WarehouseStockDetails"];
+}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>@Localizer["WarehouseStockDetails"]</h2>
+            <p class="text-muted mb-0">
+                @Localizer["ProductStockBatchesAndMovementHistory"]
+            </p>
+        </div>
+
+        <a asp-controller="WarehouseStocks"
+           asp-action="Index"
+           class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            @Localizer["BackToWarehouseStocks"]
+        </a>
+    </div>
+
+    <!-- Stock Information -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">@Localizer["StockInformation"]</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <strong>@Localizer["ProductNumber"]:</strong>
+                    <div>@Model.Stock.Product?.ProductNumber</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>@Localizer["ProductName"]:</strong>
+                    <div>@Model.Stock.Product?.Name</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>@Localizer["Barcode"]:</strong>
+                    <div>@Model.Stock.Product?.Barcode</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>@Localizer["Warehouse"]:</strong>
+                    <div>@Model.Stock.Warehouse?.Name</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>@Localizer["CurrentQuantity"]:</strong>
+                    <div class="fs-5 fw-bold text-success">
+                        @Model.Stock.Quantity.ToString("N3")
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>@Localizer["LastUpdated"]:</strong>
+                    <div>
+                        @Model.Stock.LastUpdatedAt.ToString("yyyy-MM-dd HH:mm")
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Batches -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">@Localizer["ProductBatches"]</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["BatchNumber"]</th>
+                            <th>@Localizer["Quantity"]</th>
+                            <th>@Localizer["ManufactureDate"]</th>
+                            <th>@Localizer["ExpiryDate"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th>@Localizer["CreatedAt"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Batches.Any())
+                        {
+                            foreach (var batch in Model.Batches)
+                            {
+                                <tr>
+                                    <td>@batch.BatchNumber</td>
+
+                                    <td>
+                                        @batch.Quantity.ToString("N3")
+                                    </td>
+
+                                    <td>
+                                        @(batch.ManufactureDate?.ToString("yyyy-MM-dd") ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @(batch.ExpiryDate?.ToString("yyyy-MM-dd") ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @if (batch.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                @Localizer["Active"]
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @Localizer["Inactive"]
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @batch.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    @Localizer["NoBatchesFound"]
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Movements -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">
+                @Localizer["InventoryMovementHistory"]
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["MovementType"]</th>
+                            <th>@Localizer["Direction"]</th>
+                            <th>@Localizer["Quantity"]</th>
+                            <th>@Localizer["BatchNumber"]</th>
+                            <th>@Localizer["ReferenceNumber"]</th>
+                            <th>@Localizer["MovementDate"]</th>
+                            <th>@Localizer["Notes"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Movements.Any())
+                        {
+                            foreach (var movement in Model.Movements)
+                            {
+                                var isIncoming =
+                                    movement.ToProductBatch != null &&
+                                    movement.ToProductBatch.ProductId == Model.Stock.ProductId &&
+                                    movement.ToProductBatch.WarehouseId == Model.Stock.WarehouseId;
+
+                                var isOutgoing =
+                                    movement.FromProductBatch != null &&
+                                    movement.FromProductBatch.ProductId == Model.Stock.ProductId &&
+                                    movement.FromProductBatch.WarehouseId == Model.Stock.WarehouseId;
+
+                                <tr>
+                                    <td>
+                                        @movement.MovementType
+                                    </td>
+
+                                    <td>
+                                        @if (isIncoming && isOutgoing)
+                                        {
+                                            <span class="badge bg-info">
+                                                @Localizer["Internal"]
+                                            </span>
+                                        }
+                                        else if (isIncoming)
+                                        {
+                                            <span class="badge bg-success">
+                                                @Localizer["Incoming"]
+                                            </span>
+                                        }
+                                        else if (isOutgoing)
+                                        {
+                                            <span class="badge bg-danger">
+                                                @Localizer["Outgoing"]
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @movement.Quantity.ToString("N3")
+                                    </td>
+
+                                    <td>
+                                        @(movement.ToProductBatch?.BatchNumber
+                                            ?? movement.FromProductBatch?.BatchNumber
+                                            ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @(movement.ReferenceNumber ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @movement.MovementDate.ToString("yyyy-MM-dd HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @(movement.Notes ?? "-")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">
+                                    @Localizer["NoInventoryMovementsFound"]
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

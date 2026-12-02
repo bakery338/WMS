@@ -1,0 +1,138 @@
+﻿
+@model List<WMS.Entities.Products.Category>
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Categories"];
+}
+
+<div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+    <h5 class="mb-0">@Localizer["CategoriesList"]</h5>
+
+    <a asp-controller="Categories"
+       asp-action="Create"
+       class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i>
+        @Localizer["AddCategory"]
+    </a>
+</div>
+
+<form asp-controller="Categories"
+      asp-action="Index"
+      method="get"
+      class="row g-2 mb-3">
+
+    <div class="col-md-5">
+        <input type="text"
+               name="searchTerm"
+               value="@ViewBag.SearchTerm"
+               class="form-control"
+               placeholder="@Localizer["SearchCategoriesPlaceholder"]" />
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i>
+            @Localizer["Search"]
+        </button>
+    </div>
+
+    <div class="col-auto">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            @Localizer["Reset"]
+        </a>
+    </div>
+
+</form>
+
+<div class="card shadow rounded-3 mt-3">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>@Localizer["CategoryName"]</th>
+                        <th>@Localizer["Description"]</th>
+                        <th>@Localizer["Status"]</th>
+                        <th>@Localizer["CreatedAt"]</th>
+                        <th>@Localizer["Actions"]</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+
+                                <td>@item.Name</td>
+
+                                <td>@item.Description</td>
+
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">@Localizer["Active"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+                                    }
+                                </td>
+
+                                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+
+                                <td>
+                                    <a asp-controller="Categories"
+                                       asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-primary">
+                                        <i class="bi bi-pencil-square"></i>
+                                        @Localizer["Edit"]
+                                    </a>
+
+                                    <form asp-controller="Categories"
+                                          asp-action="ToggleStatus"
+                                          asp-route-id="@item.Id"
+                                          method="post"
+                                          class="d-inline">
+
+                                        @if (item.IsActive)
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                <i class="bi bi-pause-circle"></i>
+                                                @Localizer["Deactivate"]
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="bi bi-check-circle"></i>
+                                                @Localizer["Activate"]
+                                            </button>
+                                        }
+
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                @Localizer["NoCategoriesFound"]
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>

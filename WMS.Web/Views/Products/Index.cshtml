@@ -1,0 +1,220 @@
+﻿
+@model List<WMS.Entities.Products.Product>
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Products"];
+}
+
+<style>
+    .product-thumbnail {
+        width: 65px;
+        height: 65px;
+        object-fit: cover;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .product-thumbnail:hover {
+            transform: scale(1.12);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
+        }
+
+    .product-image-link {
+        display: inline-block;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@Localizer["Products"]</h2>
+
+        <a asp-controller="Products"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            @Localizer["AddProduct"]
+        </a>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">@Localizer["ProductsList"]</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Products"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-2 mb-4">
+
+                <div class="col-md-10">
+                    <input type="text"
+                           name="searchTerm"
+                           value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="@Localizer["SearchProductsPlaceholder"]" />
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i>
+                        @Localizer["Search"]
+                    </button>
+
+                    <a asp-controller="Products"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        @Localizer["Reset"]
+                    </a>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["ProductNumber"]</th>
+                            <th>@Localizer["Image"]</th>
+                            <th>@Localizer["ProductName"]</th>
+                            <th>@Localizer["Category"]</th>
+                            <th>@Localizer["ProductType"]</th>
+                            <th>@Localizer["Barcode"]</th>
+                            <th>@Localizer["PurchasePrice"]</th>
+                            <th>@Localizer["SalePrice"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th>@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            foreach (var product in Model)
+                            {
+                                var primaryImage = product.Images?
+                                    .FirstOrDefault(i => i.IsPrimary);
+
+                                <tr>
+                                    <td>@product.ProductNumber</td>
+
+                                    <td>
+                                        <a asp-controller="Products"
+                                           asp-action="Details"
+                                           asp-route-id="@product.Id"
+                                           title="@Localizer["ViewProductDetails"]"
+                                           class="product-image-link">
+
+                                            @if (primaryImage != null)
+                                            {
+                                                <img src="@primaryImage.ImagePath"
+                                                     alt="@product.Name"
+                                                     class="rounded product-thumbnail" />
+                                            }
+                                            else
+                                            {
+                                                <div class="d-flex justify-content-center align-items-center bg-light rounded"
+                                                     style="width: 65px; height: 65px; margin: auto;">
+                                                    <i class="bi bi-image text-muted fs-4"></i>
+                                                </div>
+                                            }
+
+                                        </a>
+                                    </td>
+
+                                    <td>@product.Name</td>
+                                    <td>@product.Category?.Name</td>
+                                    <td>@product.ProductType?.Name</td>
+                                    <td>@(string.IsNullOrEmpty(product.Barcode) ? "-" : product.Barcode)</td>
+                                    <td>@product.PurchasePrice.ToString("N2")</td>
+                                    <td>@product.SalePrice.ToString("N2")</td>
+
+                                    <td>
+                                        @if (product.IsActive)
+                                        {
+                                            <span class="badge bg-success">@Localizer["Active"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a asp-controller="Products"
+                                               asp-action="Details"
+                                               asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                                @Localizer["Details"]
+                                            </a>
+
+                                            <a asp-controller="Products"
+                                               asp-action="Edit"
+                                               asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-warning">
+                                                <i class="bi bi-pencil-square"></i>
+                                                @Localizer["Edit"]
+                                            </a>
+
+                                            <form asp-controller="Products"
+                                                  asp-action="SetActiveStatus"
+                                                  method="post">
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@product.Id" />
+
+                                                @Html.AntiForgeryToken()
+
+                                                @if (product.IsActive)
+                                                {
+                                                    <button type="submit"
+                                                            name="isActive"
+                                                            value="false"
+                                                            class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-toggle-off"></i>
+                                                        @Localizer["Deactivate"]
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit"
+                                                            name="isActive"
+                                                            value="true"
+                                                            class="btn btn-sm btn-success">
+                                                        <i class="bi bi-toggle-on"></i>
+                                                        @Localizer["Activate"]
+                                                    </button>
+                                                }
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="10" class="text-center text-muted py-4">
+                                    @Localizer["NoProductsFound"]
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

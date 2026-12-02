@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewData["Title"] = "Access Denied";
+
+    var isArabic = System.Globalization.CultureInfo
+        .CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height: 75vh;"
+     dir="@(isArabic ? "rtl" : "ltr")">
+
+    <div class="card shadow-lg border-0 rounded-4 text-center"
+         style="width: 100%; max-width: 550px;">
+
+        <div class="card-body p-5">
+
+            <div class="mb-4">
+                <i class="bi bi-shield-lock text-danger"
+                   style="font-size: 5rem;"></i>
+            </div>
+
+            <h2 class="fw-bold text-danger mb-3">
+                @(isArabic ? "تم رفض الوصول" : "Access Denied")
+            </h2>
+
+            <p class="text-muted mb-4">
+                @(isArabic
+                    ? "عذراً، ليس لديك الصلاحية اللازمة للوصول إلى هذه الصفحة. يرجى التواصل مع مدير النظام إذا كنت تعتقد أن هذا خطأ."
+                    : "Sorry, you do not have the required permission to access this page. Please contact the system administrator if you believe this is an error.")
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-primary rounded-3 px-4">
+
+                <i class="bi bi-house-door me-2"></i>
+
+                @(isArabic ? "العودة إلى الرئيسية" : "Back to Home")
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,705 @@
+﻿
+@using System.Collections.Generic
+@using System.Linq
+@using System.Text.Json
+@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using WMS.Entities.Inventory
+
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Dashboard"];
+
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    // Safely Retrieve Dashboard Data
+    IEnumerable<dynamic> stockAlerts =
+        ViewBag.StockAlerts as IEnumerable<dynamic>
+        ?? Enumerable.Empty<dynamic>();
+
+    int outOfStockCount = (int?)ViewBag.OutOfStockCount ?? 0;
+    int lowStockCount = (int?)ViewBag.LowStockCount ?? 0;
+
+    IEnumerable<InventoryMovement> recentMovements =
+        ViewBag.RecentMovements as IEnumerable<InventoryMovement>
+        ?? Enumerable.Empty<InventoryMovement>();
+
+    // Prepare Movement Chart Data
+    string[] movementChartLabels =
+        ViewBag.MovementChartLabels as string[]
+        ?? Array.Empty<string>();
+
+    decimal[] incomingQuantities =
+        ViewBag.IncomingQuantities as decimal[]
+        ?? Array.Empty<decimal>();
+
+    decimal[] outgoingQuantities =
+        ViewBag.OutgoingQuantities as decimal[]
+        ?? Array.Empty<decimal>();
+
+    // Prepare Warehouse Inventory Summary
+    IEnumerable<dynamic> warehouseInventorySummary =
+        ViewBag.WarehouseInventorySummary as IEnumerable<dynamic>
+        ?? Enumerable.Empty<dynamic>();
+}
+
+@* Dashboard page heading *@
+<div class="mb-4">
+    <h2>@Localizer["Dashboard"]</h2>
+    <p class="text-muted">
+        @Localizer["DashboardWelcome"]
+    </p>
+</div>
+
+@* Dashboard Statistics Cards *@
+<div class="row g-4 mb-4">
+
+    @* Total Products Card *@
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-primary bg-opacity-10 text-primary p-3 me-3">
+                    <i class="bi bi-box-seam fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["TotalProducts"]</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.TotalProducts</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Total Warehouses Card *@
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-success bg-opacity-10 text-success p-3 me-3">
+                    <i class="bi bi-building fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["TotalWarehouses"]</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.TotalWarehouses</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Total Categories Card *@
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-warning bg-opacity-10 text-warning p-3 me-3">
+                    <i class="bi bi-tags fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["TotalCategories"]</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.TotalCategories</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Total Product Types Card *@
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-info bg-opacity-10 text-info p-3 me-3">
+                    <i class="bi bi-grid fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["TotalProductTypes"]</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.TotalProductTypes</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@* Inventory Summary Cards *@
+<div class="mb-3">
+    <h4 class="fw-bold">@Localizer["InventoryOverview"]</h4>
+    <p class="text-muted">
+        @Localizer["InventoryOverviewDescription"]
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+
+    @* Total Stock Quantity Card *@
+    <div class="col-xl-4 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-primary bg-opacity-10 text-primary p-3 me-3">
+                    <i class="bi bi-boxes fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["TotalStockQuantity"]</p>
+                    <h3 class="fw-bold mb-0">
+                        @(((decimal)ViewBag.TotalStockQuantity).ToString("N3"))
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Total Inventory Value Card *@
+    <div class="col-xl-4 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-success bg-opacity-10 text-success p-3 me-3">
+                    <i class="bi bi-cash-stack fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["TotalInventoryValue"]</p>
+                    <h3 class="fw-bold mb-0">
+                        @(((decimal)ViewBag.TotalInventoryValue).ToString("N2"))
+                        <small class="fs-6 text-muted">SAR</small>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Products With Stock Card *@
+    <div class="col-xl-4 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-3 bg-warning bg-opacity-10 text-warning p-3 me-3">
+                    <i class="bi bi-clipboard-check fs-2"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-1">@Localizer["ProductsWithStock"]</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.ProductsWithStock</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@* Warehouse Inventory Summary *@
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white py-3">
+        <h4 class="fw-bold mb-0">
+            <i class="bi bi-building me-2 text-primary"></i>
+            @Localizer["WarehouseInventorySummary"]
+        </h4>
+        <p class="text-muted mb-0 mt-1">
+            @Localizer["WarehouseInventorySummaryDescription"]
+        </p>
+    </div>
+
+    <div class="card-body">
+        @if (warehouseInventorySummary.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["WarehouseCode"]</th>
+                            <th>@Localizer["WarehouseName"]</th>
+                            <th>@Localizer["ProductsWithStock"]</th>
+                            <th>@Localizer["TotalQuantity"]</th>
+                            <th>@Localizer["TotalValue"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int warehouseRowNumber = 1;
+                        }
+
+                        @foreach (var warehouse in warehouseInventorySummary)
+                        {
+                            <tr>
+                                <td>@warehouseRowNumber</td>
+                                <td class="fw-semibold">@warehouse.WarehouseCode</td>
+                                <td>@warehouse.Name</td>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        @warehouse.ProductsWithStock
+                                    </span>
+                                </td>
+                                <td class="fw-semibold">
+                                    @(((decimal)warehouse.TotalQuantity).ToString("N3"))
+                                </td>
+                                <td class="fw-semibold text-success">
+                                    @(((decimal)warehouse.TotalValue).ToString("N2"))
+                                    <small class="text-muted">SAR</small>
+                                </td>
+                            </tr>
+
+                            warehouseRowNumber++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-4">
+                <i class="bi bi-building fs-1 d-block mb-2"></i>
+                @Localizer["NoWarehousesFound"]
+            </div>
+        }
+
+        <div class="text-muted small mt-3">
+            <i class="bi bi-info-circle me-1"></i>
+            @Localizer["InventoryValueCalculationNote"]
+        </div>
+    </div>
+</div>
+
+@* Dashboard Quick Actions *@
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-white py-3">
+        <h4 class="fw-bold mb-0">
+            <i class="bi bi-lightning-charge me-2 text-warning"></i>
+            @Localizer["QuickActions"]
+        </h4>
+        <p class="text-muted mb-0 mt-1">
+            @Localizer["QuickActionsDescription"]
+        </p>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3">
+
+            @* Add New Product *@
+            <div class="col-xl-4 col-md-6">
+                <a asp-controller="Products"
+                   asp-action="Create"
+                   class="btn btn-outline-primary w-100 h-100 py-3 text-start">
+                    <i class="bi bi-plus-circle fs-4 d-block mb-2"></i>
+                    <span class="fw-semibold">@Localizer["AddNewProduct"]</span>
+                    <small class="d-block text-muted mt-1">
+                        @Localizer["CreateNewProductDescription"]
+                    </small>
+                </a>
+            </div>
+
+            @* Add Stock *@
+            <div class="col-xl-4 col-md-6">
+                <a asp-controller="StockAdjustments"
+                   asp-action="Create"
+                   class="btn btn-outline-success w-100 h-100 py-3 text-start">
+                    <i class="bi bi-box-arrow-in-down fs-4 d-block mb-2"></i>
+                    <span class="fw-semibold">@Localizer["AddStock"]</span>
+                    <small class="d-block text-muted mt-1">
+                        @Localizer["IncreaseStockDescription"]
+                    </small>
+                </a>
+            </div>
+
+            @* Transfer Stock *@
+            <div class="col-xl-4 col-md-6">
+                <a asp-controller="StockTransfers"
+                   asp-action="Create"
+                   class="btn btn-outline-info w-100 h-100 py-3 text-start">
+                    <i class="bi bi-arrow-left-right fs-4 d-block mb-2"></i>
+                    <span class="fw-semibold">@Localizer["TransferStock"]</span>
+                    <small class="d-block text-muted mt-1">
+                        @Localizer["TransferStockDescription"]
+                    </small>
+                </a>
+            </div>
+
+            @* View Warehouse Stocks *@
+            <div class="col-xl-4 col-md-6">
+                <a asp-controller="WarehouseStocks"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary w-100 h-100 py-3 text-start">
+                    <i class="bi bi-boxes fs-4 d-block mb-2"></i>
+                    <span class="fw-semibold">@Localizer["WarehouseStocks"]</span>
+                    <small class="d-block text-muted mt-1">
+                        @Localizer["WarehouseStocksDescription"]
+                    </small>
+                </a>
+            </div>
+
+            @* View Inventory Movements *@
+            <div class="col-xl-4 col-md-6">
+                <a asp-controller="InventoryMovements"
+                   asp-action="Index"
+                   class="btn btn-outline-dark w-100 h-100 py-3 text-start">
+                    <i class="bi bi-clock-history fs-4 d-block mb-2"></i>
+                    <span class="fw-semibold">@Localizer["InventoryMovements"]</span>
+                    <small class="d-block text-muted mt-1">
+                        @Localizer["InventoryMovementsDescription"]
+                    </small>
+                </a>
+            </div>
+
+            @* View Inventory Valuation *@
+            <div class="col-xl-4 col-md-6">
+                <a asp-controller="InventoryValuation"
+                   asp-action="Index"
+                   class="btn btn-outline-warning w-100 h-100 py-3 text-start">
+                    <i class="bi bi-cash-stack fs-4 d-block mb-2"></i>
+                    <span class="fw-semibold">@Localizer["InventoryValuation"]</span>
+                    <small class="d-block text-muted mt-1">
+                        @Localizer["InventoryValuationDescription"]
+                    </small>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@* Inventory Movement Chart *@
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white py-3">
+        <h4 class="fw-bold mb-0">
+            <i class="bi bi-bar-chart-line me-2 text-primary"></i>
+            @Localizer["InventoryMovementLast7Days"]
+        </h4>
+        <p class="text-muted mb-0 mt-1">
+            @Localizer["DailyIncomingOutgoingDescription"]
+        </p>
+    </div>
+
+    <div class="card-body">
+        <div style="position: relative; height: 350px; width: 100%;">
+            <canvas id="inventoryMovementChart"
+                    aria-label="@Localizer["InventoryMovementChartDescription"]">
+            </canvas>
+        </div>
+
+        <div class="text-muted small mt-3">
+            <i class="bi bi-info-circle me-1"></i>
+            @Localizer["TransfersExcludedNote"]
+        </div>
+    </div>
+</div>
+
+@* Stock Alerts *@
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white py-3">
+        <h4 class="fw-bold mb-0">
+            <i class="bi bi-exclamation-triangle me-2 text-warning"></i>
+            @Localizer["StockAlerts"]
+        </h4>
+        <p class="text-muted mb-0 mt-1">
+            @Localizer["StockAlertsDescription"]
+        </p>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <div class="rounded-3 bg-danger bg-opacity-10 p-3 d-flex align-items-center">
+                    <div class="text-danger me-3">
+                        <i class="bi bi-x-circle fs-2"></i>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-1">@Localizer["OutOfStock"]</p>
+                        <h3 class="fw-bold text-danger mb-0">@outOfStockCount</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="rounded-3 bg-warning bg-opacity-10 p-3 d-flex align-items-center">
+                    <div class="text-warning me-3">
+                        <i class="bi bi-exclamation-circle fs-2"></i>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-1">@Localizer["LowStock"]</p>
+                        <h3 class="fw-bold text-warning mb-0">@lowStockCount</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @if (stockAlerts.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["Product"]</th>
+                            <th>@Localizer["CurrentQuantity"]</th>
+                            <th>@Localizer["ReorderLevel"]</th>
+                            <th>@Localizer["Status"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int alertRowNumber = 1;
+                        }
+
+                        @foreach (var alert in stockAlerts)
+                        {
+                            bool isOutOfStock = alert.CurrentQuantity <= 0;
+
+                            <tr>
+                                <td>@alertRowNumber</td>
+                                <td>
+                                    <a asp-controller="Products"
+                                       asp-action="Details"
+                                       asp-route-id="@alert.Id"
+                                       class="fw-semibold text-decoration-none">
+                                        @alert.Name
+                                    </a>
+                                    <br />
+                                    <small class="text-muted">
+                                        @alert.ProductNumber
+                                    </small>
+                                </td>
+                                <td class="fw-semibold">
+                                    @(((decimal)alert.CurrentQuantity).ToString("N3"))
+                                </td>
+                                <td>
+                                    @(((decimal)alert.ReorderLevel).ToString("N3"))
+                                </td>
+                                <td>
+                                    @if (isOutOfStock)
+                                    {
+                                        <span class="badge bg-danger">
+                                            @Localizer["OutOfStock"]
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            @Localizer["LowStock"]
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+
+                            alertRowNumber++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-4">
+                <i class="bi bi-check-circle fs-1 d-block mb-2 text-success"></i>
+                @Localizer["NoStockAlerts"]
+            </div>
+        }
+    </div>
+</div>
+
+@* Recent Inventory Movements *@
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white py-3">
+        <h4 class="fw-bold mb-0">
+            <i class="bi bi-clock-history me-2 text-primary"></i>
+            @Localizer["RecentInventoryMovements"]
+        </h4>
+        <p class="text-muted mb-0 mt-1">
+            @Localizer["LatestFiveInventoryOperations"]
+        </p>
+    </div>
+
+    <div class="card-body">
+        @if (recentMovements.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["Product"]</th>
+                            <th>@Localizer["MovementType"]</th>
+                            <th>@Localizer["Quantity"]</th>
+                            <th>@Localizer["Warehouse"]</th>
+                            <th>@Localizer["Date"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int rowNumber = 1;
+                        }
+
+                        @foreach (var movement in recentMovements)
+                        {
+                            var fromBatch = movement.FromProductBatch;
+                            var toBatch = movement.ToProductBatch;
+
+                            var product =
+                                toBatch?.Product
+                                ?? fromBatch?.Product;
+
+                            string fromWarehouseName =
+                                fromBatch?.Warehouse?.Name ?? "-";
+
+                            string toWarehouseName =
+                                toBatch?.Warehouse?.Name ?? "-";
+
+                            string warehouseName;
+
+                            if (fromBatch != null && toBatch != null)
+                            {
+                                warehouseName =
+                                    $"{fromWarehouseName} → {toWarehouseName}";
+                            }
+                            else
+                            {
+                                warehouseName =
+                                    toWarehouseName != "-"
+                                        ? toWarehouseName
+                                        : fromWarehouseName;
+                            }
+
+                            <tr>
+                                <td>@rowNumber</td>
+
+                                <td>
+                                    <div class="fw-semibold mb-1">
+                                        @(product?.Name ?? Localizer["UnknownProduct"].Value)
+                                    </div>
+                                    <span class="text-muted small d-inline-block">
+                                        <i class="bi bi-upc me-1"></i>
+                                        @(product?.ProductNumber ?? "-")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        @movement.MovementType
+                                    </span>
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @movement.Quantity.ToString("N3")
+                                </td>
+
+                                <td>@warehouseName</td>
+
+                                <td>
+                                    @movement.MovementDate.ToString("yyyy-MM-dd HH:mm")
+                                </td>
+                            </tr>
+
+                            rowNumber++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-4">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                @Localizer["NoInventoryMovementsFound"]
+            </div>
+        }
+    </div>
+</div>
+
+@* Chart.js Library and Chart Initialization *@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const chartCanvas = document.getElementById("inventoryMovementChart");
+
+        if (!chartCanvas || typeof Chart === "undefined") {
+            console.error("Inventory movement chart could not be initialized.");
+            return;
+        }
+
+        const chartLabels = @Html.Raw(JsonSerializer.Serialize(movementChartLabels));
+        const incomingData = @Html.Raw(JsonSerializer.Serialize(incomingQuantities));
+        const outgoingData = @Html.Raw(JsonSerializer.Serialize(outgoingQuantities));
+
+        const isArabic = @Json.Serialize(isArabic);
+
+        const incomingLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["Incoming"].Value));
+        const outgoingLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["Outgoing"].Value));
+        const dateLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["Date"].Value));
+        const quantityLabel = @Html.Raw(JsonSerializer.Serialize(Localizer["Quantity"].Value));
+
+        new Chart(chartCanvas, {
+            type: "bar",
+
+            data: {
+                labels: chartLabels,
+                datasets: [
+                    {
+                        label: incomingLabel,
+                        data: incomingData,
+                        backgroundColor: "rgba(25, 135, 84, 0.75)",
+                        borderColor: "rgb(25, 135, 84)",
+                        borderWidth: 1,
+                        borderRadius: 5
+                    },
+                    {
+                        label: outgoingLabel,
+                        data: outgoingData,
+                        backgroundColor: "rgba(220, 53, 69, 0.75)",
+                        borderColor: "rgb(220, 53, 69)",
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
+
+                plugins: {
+                    legend: {
+                        position: "top",
+                        rtl: isArabic,
+                        textDirection: isArabic ? "rtl" : "ltr"
+                    },
+
+                    tooltip: {
+                        rtl: isArabic,
+                        textDirection: isArabic ? "rtl" : "ltr",
+                        callbacks: {
+                            label: function (context) {
+                                return context.dataset.label + ": " +
+                                    Number(context.parsed.y).toFixed(3);
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        reverse: isArabic,
+                        title: {
+                            display: true,
+                            text: dateLabel
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: quantityLabel
+                        },
+                        ticks: {
+                            precision: 3
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>

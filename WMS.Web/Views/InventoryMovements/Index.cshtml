@@ -1,0 +1,440 @@
+﻿
+@using Microsoft.Extensions.Localization
+@model IEnumerable<WMS.Entities.Inventory.InventoryMovement>
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["InventoryMovementHistory"];
+}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>@Localizer["InventoryMovementHistory"]</h2>
+            <p class="text-muted mb-0">
+                @Localizer["ViewAllInventoryMovements"]
+            </p>
+        </div>
+
+        <a asp-controller="WarehouseStocks"
+           asp-action="Index"
+           class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            @Localizer["BackToWarehouseStocks"]
+        </a>
+    </div>
+
+    <!-- Search and Filter Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">
+                <i class="bi bi-funnel me-2"></i>
+                @Localizer["SearchAndFilterMovements"]
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="InventoryMovements"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6 col-lg-4">
+                        <label for="searchTerm" class="form-label">
+                            @Localizer["Search"]
+                        </label>
+
+                        <input type="text"
+                               id="searchTerm"
+                               name="searchTerm"
+                               value="@ViewBag.SearchTerm"
+                               class="form-control"
+                               placeholder="@Localizer["SearchMovementsPlaceholder"]" />
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label for="warehouseId" class="form-label">
+                            @Localizer["Warehouse"]
+                        </label>
+
+                        <select id="warehouseId"
+                                name="warehouseId"
+                                class="form-select">
+
+                            <option value="">@Localizer["AllWarehouses"]</option>
+
+                            @foreach (var warehouse in ViewBag.Warehouses)
+                            {
+                                if (ViewBag.SelectedWarehouseId != null &&
+                                    (int)ViewBag.SelectedWarehouseId == warehouse.Id)
+                                {
+                                    <option value="@warehouse.Id" selected>
+                                        @warehouse.Name
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@warehouse.Id">
+                                        @warehouse.Name
+                                    </option>
+                                }
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label for="movementType" class="form-label">
+                            @Localizer["MovementType"]
+                        </label>
+
+                        <select id="movementType"
+                                name="movementType"
+                                class="form-select">
+
+                            <option value="">@Localizer["AllMovementTypes"]</option>
+
+                            @foreach (var type in ViewBag.MovementTypes)
+                            {
+                                if (ViewBag.SelectedMovementType != null &&
+                                    (int)ViewBag.SelectedMovementType == (int)type)
+                                {
+                                    <option value="@((int)type)" selected>
+                                        @Localizer[type.ToString()]
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@((int)type)">
+                                        @Localizer[type.ToString()]
+                                    </option>
+                                }
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label for="fromDate" class="form-label">
+                            @Localizer["FromDate"]
+                        </label>
+
+                        <input type="date"
+                               id="fromDate"
+                               name="fromDate"
+                               value="@ViewBag.FromDate"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label for="toDate" class="form-label">
+                            @Localizer["ToDate"]
+                        </label>
+
+                        <input type="date"
+                               id="toDate"
+                               name="toDate"
+                               value="@ViewBag.ToDate"
+                               class="form-control" />
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search me-1"></i>
+                        @Localizer["Search"]
+                    </button>
+
+                    <a asp-controller="InventoryMovements"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        @Localizer["Reset"]
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Movement Count -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-arrow-left-right fs-2 text-primary me-3"></i>
+                <div>
+                    <h6 class="text-muted mb-1">
+                        @Localizer["TotalMovements"]
+                    </h6>
+                    <h3 class="mb-0">@Model.Count()</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Movements Table -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+            <h5 class="mb-0">@Localizer["MovementRecords"]</h5>
+
+            <div class="d-flex gap-2">
+
+                <a asp-controller="InventoryMovements"
+                   asp-action="ExportToExcel"
+                   asp-route-searchTerm="@ViewBag.SearchTerm"
+                   asp-route-warehouseId="@ViewBag.SelectedWarehouseId"
+                   asp-route-movementType="@(ViewBag.SelectedMovementType == null ? "" : ((int)ViewBag.SelectedMovementType).ToString())"
+                   asp-route-fromDate="@ViewBag.FromDate"
+                   asp-route-toDate="@ViewBag.ToDate"
+                   class="btn btn-success">
+
+                    <i class="bi bi-file-earmark-excel me-1"></i>
+                    @Localizer["ExportToExcel"]
+
+                </a>
+
+                <a asp-controller="InventoryMovements"
+                   asp-action="ExportToPdf"
+                   asp-route-searchTerm="@ViewBag.SearchTerm"
+                   asp-route-warehouseId="@ViewBag.SelectedWarehouseId"
+                   asp-route-movementType="@(ViewBag.SelectedMovementType == null ? "" : ((int)ViewBag.SelectedMovementType).ToString())"
+                   asp-route-fromDate="@ViewBag.FromDate"
+                   asp-route-toDate="@ViewBag.ToDate"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-file-earmark-pdf me-1"></i>
+                    @Localizer["ExportToPDF"]
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    @Localizer["NoInventoryMovementsFound"]
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>@Localizer["MovementType"]</th>
+                                <th>@Localizer["Product"]</th>
+
+                                @if (Model.Any(m => m.MovementType ==
+                                   WMS.Entities.Inventory.InventoryMovementType.Transfer))
+                                {
+                                    <th>@Localizer["SourceWarehouse"]</th>
+                                    <th>@Localizer["DestinationWarehouse"]</th>
+                                    <th>@Localizer["SourceBatch"]</th>
+                                    <th>@Localizer["DestinationBatch"]</th>
+                                }
+                                else
+                                {
+                                    <th>@Localizer["Warehouse"]</th>
+                                    <th>@Localizer["BatchNumber"]</th>
+                                }
+
+                                <th>@Localizer["Quantity"]</th>
+                                <th>@Localizer["MovementDate"]</th>
+                                <th>@Localizer["ReferenceNumber"]</th>
+                                <th>@Localizer["Notes"]</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @{
+                                var rowNumber = 1;
+                            }
+
+                            @foreach (var movement in Model)
+                            {
+                                var batch = movement.ToProductBatch
+                                    ?? movement.FromProductBatch;
+
+                                <tr>
+                                    <td>@rowNumber</td>
+
+                                    <td>
+                                        @switch (movement.MovementType)
+                                        {
+                                            case WMS.Entities.Inventory.InventoryMovementType.OpeningBalance:
+                                                <span class="badge bg-primary">
+                                                    @Localizer["OpeningBalance"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.AdjustmentIn:
+                                                <span class="badge bg-success">
+                                                    @Localizer["AdjustmentIn"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.AdjustmentOut:
+                                                <span class="badge bg-danger">
+                                                    @Localizer["AdjustmentOut"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.Purchase:
+                                                <span class="badge bg-success">
+                                                    @Localizer["Purchase"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.Sale:
+                                                <span class="badge bg-danger">
+                                                    @Localizer["Sale"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.Transfer:
+                                                <span class="badge bg-info text-dark">
+                                                    @Localizer["Transfer"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.ReturnIn:
+                                                <span class="badge bg-success">
+                                                    @Localizer["ReturnIn"]
+                                                </span>
+                                                break;
+
+                                            case WMS.Entities.Inventory.InventoryMovementType.ReturnOut:
+                                                <span class="badge bg-warning text-dark">
+                                                    @Localizer["ReturnOut"]
+                                                </span>
+                                                break;
+
+                                            default:
+                                                <span class="badge bg-secondary">
+                                                    @Localizer[movement.MovementType.ToString()]
+                                                </span>
+                                                break;
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (batch?.Product != null)
+                                        {
+                                            <div class="fw-semibold">
+                                                @batch.Product.Name
+                                            </div>
+                                            <small class="text-muted">
+                                                @batch.Product.ProductNumber
+                                            </small>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                @Localizer["NotAvailable"]
+                                            </span>
+                                        }
+                                    </td>
+
+                                    @if (movement.MovementType ==
+                                       WMS.Entities.Inventory.InventoryMovementType.Transfer)
+                                    {
+                                        <td>
+                                            <span class="badge bg-danger-subtle text-danger mb-1">
+                                                @Localizer["Source"]
+                                            </span>
+                                            <div>
+                                                @(movement.FromProductBatch?.Warehouse?.Name
+                                                    ?? Localizer["NotAvailable"].Value)
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <span class="badge bg-success-subtle text-success mb-1">
+                                                @Localizer["Destination"]
+                                            </span>
+                                            <div>
+                                                @(movement.ToProductBatch?.Warehouse?.Name
+                                                    ?? Localizer["NotAvailable"].Value)
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <small class="text-muted">
+                                                @Localizer["Source"]
+                                            </small>
+                                            <div class="fw-semibold">
+                                                @(movement.FromProductBatch?.BatchNumber
+                                                    ?? Localizer["NotAvailable"].Value)
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <small class="text-muted">
+                                                @Localizer["Destination"]
+                                            </small>
+                                            <div class="fw-semibold">
+                                                @(movement.ToProductBatch?.BatchNumber
+                                                    ?? Localizer["NotAvailable"].Value)
+                                            </div>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td>
+                                            @(batch?.Warehouse?.Name
+                                                ?? Localizer["NotAvailable"].Value)
+                                        </td>
+
+                                        <td>
+                                            @(batch?.BatchNumber
+                                                ?? Localizer["NotAvailable"].Value)
+                                        </td>
+                                    }
+
+                                    <td class="fw-semibold">
+                                        @movement.Quantity.ToString("N3")
+                                    </td>
+
+                                    <td>
+                                        @movement.MovementDate.ToString("yyyy-MM-dd HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @(movement.ReferenceNumber ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @(movement.Notes ?? "-")
+                                    </td>
+                                </tr>
+
+                                rowNumber++;
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+        </div>
+    </div>
+
+</div>

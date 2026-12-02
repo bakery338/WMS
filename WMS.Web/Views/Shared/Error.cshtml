@@ -1,0 +1,35 @@
+﻿
+
+@model ErrorViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Error"];
+}
+
+<h1 class="text-danger">@Localizer["Error"]</h1>
+<h2 class="text-danger">@Localizer["AnErrorOccurredWhileProcessingYourRequest"]</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@Localizer["RequestId"]:</strong>
+        <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@Localizer["DevelopmentMode"]</h3>
+
+<p>
+    @Localizer["DevelopmentModeDescription"]
+</p>
+
+<p>
+    <strong>@Localizer["DevelopmentWarning"]</strong>
+    @Localizer["DevelopmentWarningDescription"]
+
+    @Localizer["LocalDebuggingInstructions"]
+    <strong>ASPNETCORE_ENVIRONMENT</strong>
+    @Localizer["SetEnvironmentToDevelopment"]
+</p>

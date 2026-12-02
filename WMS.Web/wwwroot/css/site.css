@@ -1,0 +1,82 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.dashboard-card {
+    transition: transform 0.2s ease,box-shadow 0.2s ease;
+    cursor: pointer;
+}
+.dashboard-card:hover
+{
+        transform: translateY(-4px);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 2, 0.12) !important;
+ }
+
+.dashboard-number {
+    transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover .dashboard-number {
+    transform: scale(1.1);
+}
+
+.dashboard-card i {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover i {
+    transform: scale(1.2);
+}
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(13, 202, 240, 0.1);
+    transition: background-color 0.2s ease;
+}
+
+    .icon-wrapper.warehouse-icon {
+        background-color: rgba(25, 135, 84, 0.1);
+    }
+    .icon-wrapper.sales-icon {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    .icon-wrapper.purchase-icon {
+        background-color: rgba(255, 193, 7, 0.1);
+    }
+.icon-wrapper {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dashboard-card:hover .icon-wrapper {
+    transform: scale(1.1);
+}
+.dashboard-divider {
+    width: 60%;
+    margin: 10px auto;
+    border-top: 1px solid #dee2e6;
+    opacity: 0.7;
+}

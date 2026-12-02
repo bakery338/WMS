@@ -1,0 +1,242 @@
+﻿
+@using Microsoft.Extensions.Localization
+@model WMS.Web.ViewModels.InventoryValuation.InventoryValuationViewModel
+
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["InventoryValuation"];
+}
+
+<div class="container-fluid">
+
+    @* Page heading *@
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>@Localizer["InventoryValuation"]</h2>
+            <p class="text-muted mb-0">
+                @Localizer["ViewCurrentInventoryValueBasedOnPurchasePrices"]
+            </p>
+        </div>
+    </div>
+
+    @* Summary cards *@
+    <div class="row mb-4">
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">@Localizer["TotalQuantity"]</h6>
+                    <h3 class="mb-0 text-primary">
+                        @Model.TotalQuantity.ToString("N3")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">@Localizer["TotalInventoryValue"]</h6>
+                    <h3 class="mb-0 text-success">
+                        @Model.TotalValue.ToString("N2")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    @* Filters *@
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">@Localizer["ReportFilters"]</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="InventoryValuation"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-5 mb-3">
+                        <label asp-for="ProductId" class="form-label">
+                            @Localizer["Product"]
+                        </label>
+
+                        <select asp-for="ProductId"
+                                asp-items="Model.Products"
+                                class="form-select">
+                            <option value="">@Localizer["AllProducts"]</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-5 mb-3">
+                        <label asp-for="WarehouseId" class="form-label">
+                            @Localizer["Warehouse"]
+                        </label>
+
+                        <select asp-for="WarehouseId"
+                                asp-items="Model.Warehouses"
+                                class="form-select">
+                            <option value="">@Localizer["AllWarehouses"]</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 mb-3">
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i>
+                            @Localizer["Filter"]
+                        </button>
+                    </div>
+
+                </div>
+
+                <div>
+                    <a asp-controller="InventoryValuation"
+                       asp-action="Index"
+                       class="btn btn-secondary btn-sm">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        @Localizer["Reset"]
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    @* Valuation details table *@
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <h5 class="mb-0">@Localizer["InventoryValuationDetails"]</h5>
+
+            <div class="d-flex gap-2">
+
+                @* Export the current filtered report to Excel *@
+                <a asp-controller="InventoryValuation"
+                   asp-action="ExportToExcel"
+                   asp-route-productId="@Model.ProductId"
+                   asp-route-warehouseId="@Model.WarehouseId"
+                   class="btn btn-success">
+                    <i class="bi bi-file-earmark-excel"></i>
+                    @Localizer["ExportExcel"]
+                </a>
+
+                @* Export the current filtered report to PDF *@
+                <a asp-controller="InventoryValuation"
+                   asp-action="ExportToPdf"
+                   asp-route-productId="@Model.ProductId"
+                   asp-route-warehouseId="@Model.WarehouseId"
+                   class="btn btn-danger">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    @Localizer["ExportToPDF"]
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["ProductNumber"]</th>
+                            <th>@Localizer["ProductName"]</th>
+                            <th>@Localizer["Warehouse"]</th>
+                            <th class="text-end">@Localizer["Quantity"]</th>
+                            <th class="text-end">@Localizer["PurchasePrice"]</th>
+                            <th class="text-end">@Localizer["TotalValue"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Items.Any())
+                        {
+                            var counter = 1;
+
+                            foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>@counter</td>
+
+                                    <td>
+                                        @item.ProductNumber
+                                    </td>
+
+                                    <td>
+                                        @item.ProductName
+                                    </td>
+
+                                    <td>
+                                        @item.WarehouseName
+                                    </td>
+
+                                    <td class="text-end">
+                                        @item.Quantity.ToString("N3")
+                                    </td>
+
+                                    <td class="text-end">
+                                        @item.PurchasePrice.ToString("N2")
+                                    </td>
+
+                                    <td class="text-end fw-bold">
+                                        @item.TotalValue.ToString("N2")
+                                    </td>
+                                </tr>
+
+                                counter++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+                                    @Localizer["NoInventoryValuationRecordsFound"]
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                    @if (Model.Items.Any())
+                    {
+                        <tfoot class="table-light fw-bold">
+                            <tr>
+                                <td colspan="4" class="text-end">
+                                    @Localizer["Total"]
+                                </td>
+
+                                <td class="text-end">
+                                    @Model.TotalQuantity.ToString("N3")
+                                </td>
+
+                                <td></td>
+
+                                <td class="text-end">
+                                    @Model.TotalValue.ToString("N2")
+                                </td>
+                            </tr>
+                        </tfoot>
+                    }
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

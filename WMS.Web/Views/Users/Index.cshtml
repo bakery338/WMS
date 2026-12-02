@@ -1,0 +1,199 @@
+﻿
+@model List<WMS.Business.DTOs.Users.UserListItemDto>
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Users"];
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@Localizer["Users"]</h2>
+
+        <a asp-controller="Users"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-person-plus"></i>
+            @Localizer["CreateUser"]
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @Localizer[TempData["SuccessMessage"]!.ToString()!]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header bg-white">
+            <h5 class="mb-0">@Localizer["UsersList"]</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Users"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-2 mb-4">
+
+                <div class="col-md-10">
+                    <input type="text"
+                           name="searchTerm"
+                           value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="@Localizer["SearchUsersPlaceholder"]" />
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i>
+                        @Localizer["Search"]
+                    </button>
+
+                    <a asp-controller="Users"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        @Localizer["Reset"]
+                    </a>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle text-center">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["FullName"]</th>
+                            <th>@Localizer["UserName"]</th>
+                            <th>@Localizer["Email"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th>@Localizer["CreatedAt"]</th>
+                            <th>@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@user.FullName</td>
+                                    <td>@user.UserName</td>
+                                    <td>@user.Email</td>
+
+                                    <td>
+                                        @if (user.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                @Localizer["Active"]
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @Localizer["Inactive"]
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>@user.CreatedAt.ToString("yyyy/MM/dd")</td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                            <a asp-controller="Users"
+                                               asp-action="Edit"
+                                               asp-route-id="@user.Id"
+                                               class="btn btn-sm btn-warning">
+                                                <i class="bi bi-pencil-square"></i>
+                                                @Localizer["EditUser"]
+                                            </a>
+
+                                            @if (user.IsActive)
+                                            {
+                                                <form asp-controller="Users"
+                                                      asp-action="ToggleStatus"
+                                                      method="post"
+                                                      class="m-0"
+                                                      onsubmit="return confirm('@Localizer["ConfirmDeactivateUser"]');">
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@user.Id" />
+
+                                                    <input type="hidden"
+                                                           name="isActive"
+                                                           value="false" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-person-x"></i>
+                                                        @Localizer["Deactivate"]
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <form asp-controller="Users"
+                                                      asp-action="ToggleStatus"
+                                                      method="post"
+                                                      class="m-0"
+                                                      onsubmit="return confirm('@Localizer["ConfirmActivateUser"]');">
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@user.Id" />
+
+                                                    <input type="hidden"
+                                                           name="isActive"
+                                                           value="true" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-success">
+                                                        <i class="bi bi-person-check"></i>
+                                                        @Localizer["Activate"]
+                                                    </button>
+                                                </form>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    @Localizer["NoUsersFound"]
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿
+@model WMS.Entities.Products.ProductType
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["EditProductType"];
+}
+
+<div class="card shadow rounded-3 mt-3">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">@Localizer["EditProductType"]</h5>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">
+                    @Localizer["ProductTypeName"]
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="@Localizer["EnterProductTypeName"]" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    @Localizer["Description"]
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="3"
+                          placeholder="@Localizer["EnterDescription"]"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i>
+                    @Localizer["Update"]
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i>
+                    @Localizer["Cancel"]
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

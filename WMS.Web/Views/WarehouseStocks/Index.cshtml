@@ -1,0 +1,263 @@
+﻿
+@using WMS.Entities.Inventory
+@using WMS.Entities.Warehouses
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@model IEnumerable<WarehouseStock>
+
+@{
+    ViewData["Title"] = Localizer["WarehouseStocks"];
+
+    var warehouses = ViewBag.Warehouses as IEnumerable<Warehouse>;
+}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">@Localizer["WarehouseStocks"]</h2>
+            <p class="text-muted mb-0">
+                @Localizer["ViewAndManageWarehouseQuantities"]
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a asp-controller="InventoryMovements"
+               asp-action="Index"
+               class="btn btn-info text-white">
+                <i class="bi bi-arrow-left-right me-1"></i>
+                @Localizer["MovementHistory"]
+            </a>
+
+            <a asp-controller="WarehouseTransfers"
+               asp-action="Create"
+               class="btn btn-success">
+                <i class="bi bi-arrow-left-right me-1"></i>
+                @Localizer["WarehouseTransfer"]
+            </a>
+
+            <a asp-controller="StockAdjustments"
+               asp-action="Create"
+               class="btn btn-warning">
+                <i class="bi bi-sliders me-1"></i>
+                @Localizer["StockAdjustment"]
+            </a>
+
+            <a asp-controller="WarehouseStocks"
+               asp-action="Create"
+               class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>
+                @Localizer["AddOpeningStock"]
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+
+        </div>
+    }
+
+    <!-- Search and Filter Section -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <form asp-controller="WarehouseStocks"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Search -->
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold">
+                            @Localizer["SearchProduct"]
+                        </label>
+
+                        <input type="text"
+                               name="searchTerm"
+                               value="@ViewBag.SearchTerm"
+                               class="form-control"
+                               placeholder="@Localizer["SearchProductByNameNumberOrBarcode"]" />
+                    </div>
+
+                    <!-- Warehouse Filter -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            @Localizer["Warehouse"]
+                        </label>
+
+                        <select name="warehouseId" class="form-select">
+                            <option value="">@Localizer["AllWarehouses"]</option>
+
+                            @if (warehouses != null)
+                            {
+                                foreach (var warehouse in warehouses)
+                                {
+                                    <option value="@warehouse.Id"
+                                            selected="@(ViewBag.SelectedWarehouseId != null &&
+                                                        (int)ViewBag.SelectedWarehouseId == warehouse.Id)">
+                                        @warehouse.Name (@warehouse.WarehouseCode)
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-3">
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                <i class="bi bi-search"></i>
+                                @Localizer["Search"]
+                            </button>
+
+                            <a asp-controller="WarehouseStocks"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+                                <i class="bi bi-arrow-clockwise"></i>
+                                @Localizer["Reset"]
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Warehouse Stocks Table -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                @Localizer["WarehouseStockList"]
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["ProductNumber"]</th>
+                            <th>@Localizer["ProductName"]</th>
+                            <th>@Localizer["Barcode"]</th>
+                            <th>@Localizer["Warehouse"]</th>
+                            <th class="text-end">@Localizer["Quantity"]</th>
+                            <th>@Localizer["LastUpdated"]</th>
+                            <th class="text-center">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            var counter = 1;
+
+                            foreach (var stock in Model)
+                            {
+                                <tr>
+                                    <td>@counter</td>
+
+                                    <td>
+                                        <span class="fw-semibold">
+                                            @stock.Product?.ProductNumber
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @stock.Product?.Name
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(stock.Product?.Barcode)
+                                            ? "-"
+                                            : stock.Product.Barcode)
+                                    </td>
+
+                                    <td>
+                                        @stock.Warehouse?.Name
+                                    </td>
+
+                                    <td class="text-end">
+                                        <span class="fw-bold">
+                                            @stock.Quantity.ToString("N3")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @stock.LastUpdatedAt.ToString("yyyy-MM-dd HH:mm")
+                                    </td>
+
+                                    <td class="text-center">
+                                        <a asp-controller="WarehouseStocks"
+                                           asp-action="Details"
+                                           asp-route-id="@stock.Id"
+                                           class="btn btn-sm btn-info text-white">
+                                            <i class="bi bi-eye"></i>
+                                            @Localizer["Details"]
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                counter++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8"
+                                    class="text-center py-5 text-muted">
+
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+
+                                    <h6>@Localizer["NoWarehouseStocksFound"]</h6>
+
+                                    <p class="mb-0">
+                                        @Localizer["NoStockRecordsMatchYourSearch"]
+                                    </p>
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

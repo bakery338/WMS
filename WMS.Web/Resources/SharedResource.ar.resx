@@ -1,0 +1,1134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="A low-stock alert appears when the total available quantity reaches this level." xml:space="preserve">
+    <value>يظهر تنبيه انخفاض المخزون عندما تصل الكمية المتاحة إلى هذا الحد.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Add Product" xml:space="preserve">
+    <value>إضافة منتج</value>
+  </data>
+  <data name="AddNewProduct" xml:space="preserve">
+    <value>إضافة منتج جديد</value>
+  </data>
+  <data name="AddProduct" xml:space="preserve">
+    <value>اضافة منتج</value>
+  </data>
+  <data name="AddStock" xml:space="preserve">
+    <value>إضافة مخزون</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Back to Products" xml:space="preserve">
+    <value>العودة إلى المنتجات</value>
+  </data>
+  <data name="BackToProducts" xml:space="preserve">
+    <value>العودة إلى المنتجات</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>الباركود</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="CreateNewProductDescription" xml:space="preserve">
+    <value>إنشاء منتج جديد</value>
+  </data>
+  <data name="CurrentQuantity" xml:space="preserve">
+    <value>الكمية الحالية</value>
+  </data>
+  <data name="DailyIncomingOutgoingDescription" xml:space="preserve">
+    <value>كميات المخزون الواردة والصادرة يومياً</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="DashboardWelcome" xml:space="preserve">
+    <value>مرحباً بك في نظام إدارة المستودعات</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>الإنجليزية</value>
+  </data>
+  <data name="Enter barcode (optional)" xml:space="preserve">
+    <value>أدخل الباركود (اختياري)</value>
+  </data>
+  <data name="Enter minimum stock quantity" xml:space="preserve">
+    <value>أدخل الحد الأدنى لكمية المخزون</value>
+  </data>
+  <data name="EnterProductDescription" xml:space="preserve">
+    <value>أدخل وصف المنتج</value>
+  </data>
+  <data name="Enter product name" xml:space="preserve">
+    <value>أدخل اسم المنتج</value>
+  </data>
+  <data name="Enter purchase price" xml:space="preserve">
+    <value>أدخل سعر الشراء</value>
+  </data>
+  <data name="Enter sale price" xml:space="preserve">
+    <value>أدخل سعر البيع</value>
+  </data>
+  <data name="Enter the minimum stock quantity to trigger a low-stock alert" xml:space="preserve">
+    <value>أدخل الحد الأدنى لكمية المخزون لإظهار تنبيه انخفاض المخزون</value>
+  </data>
+  <data name="EnterBarcodeOptional" xml:space="preserve">
+    <value>ادخل الباركود  اختياري</value>
+  </data>
+  <data name="EnterMinimumStockQuantity" xml:space="preserve">
+    <value>ادخل اقل كميه لاعادة الطلب </value>
+  </data>
+  <data name="EnterProductdDescription" xml:space="preserve">
+    <value>ادخل وصف المنتج</value>
+  </data>
+  <data name="EnterProductName" xml:space="preserve">
+    <value>ادخل اسم المنتج</value>
+  </data>
+  <data name="EnterPurchasePrice" xml:space="preserve">
+    <value>ادخل سعر الشراء</value>
+  </data>
+  <data name="EnterSalePrice" xml:space="preserve">
+    <value>ادخل سعر البيع </value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Incoming" xml:space="preserve">
+    <value>وارد</value>
+  </data>
+  <data name="IncreaseStockDescription" xml:space="preserve">
+    <value>زيادة كمية مخزون المنتج</value>
+  </data>
+  <data name="InventoryMovementChartDescription" xml:space="preserve">
+    <value>رسم بياني يوضح كميات المخزون الواردة والصادرة خلال آخر سبعة أيام</value>
+  </data>
+  <data name="InventoryMovementLast7Days" xml:space="preserve">
+    <value>حركة المخزون - آخر 7 أيام</value>
+  </data>
+  <data name="InventoryMovements" xml:space="preserve">
+    <value>حركات المخزون</value>
+  </data>
+  <data name="InventoryMovementsDescription" xml:space="preserve">
+    <value>مراجعة سجل عمليات المخزون</value>
+  </data>
+  <data name="InventoryOperations" xml:space="preserve">
+    <value>عمليات المخزون</value>
+  </data>
+  <data name="InventoryOverview" xml:space="preserve">
+    <value>نظرة عامة على المخزون</value>
+  </data>
+  <data name="InventoryOverviewDescription" xml:space="preserve">
+    <value>كميات المخزون الحالية وقيمته</value>
+  </data>
+  <data name="InventoryValuation" xml:space="preserve">
+    <value>تقييم المخزون</value>
+  </data>
+  <data name="InventoryValuationDescription" xml:space="preserve">
+    <value>عرض القيمة الحالية للمخزون</value>
+  </data>
+  <data name="InventoryValueCalculationNote" xml:space="preserve">
+    <value>يتم حساب قيمة المخزون باستخدام سعر الشراء الحالي لكل منتج</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="LatestFiveInventoryOperations" xml:space="preserve">
+    <value>أحدث خمس عمليات للمخزون</value>
+  </data>
+  <data name="LowStock" xml:space="preserve">
+    <value>مخزون منخفض</value>
+  </data>
+  <data name="LowStockAlertDescription" xml:space="preserve">
+    <value>وصف تنبيه انخفاض المخزون</value>
+  </data>
+  <data name="MainMenu" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="MovementType" xml:space="preserve">
+    <value>نوع الحركة</value>
+  </data>
+  <data name="No products found." xml:space="preserve">
+    <value>لم يتم العثور على منتجات.</value>
+  </data>
+  <data name="NoInventoryMovementsFound" xml:space="preserve">
+    <value>لا توجد حركات مخزون</value>
+  </data>
+  <data name="NoStockAlerts" xml:space="preserve">
+    <value>لا توجد تنبيهات للمخزون. جميع المنتجات لديها كميات كافية</value>
+  </data>
+  <data name="NoWarehousesFound" xml:space="preserve">
+    <value>لا توجد مستودعات</value>
+  </data>
+  <data name="Outgoing" xml:space="preserve">
+    <value>صادر</value>
+  </data>
+  <data name="OutOfStock" xml:space="preserve">
+    <value>نفد المخزون</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="Product Information" xml:space="preserve">
+    <value>معلومات المنتج</value>
+  </data>
+  <data name="Product Name" xml:space="preserve">
+    <value>اسم المنتج</value>
+  </data>
+  <data name="Product Number" xml:space="preserve">
+    <value>رقم المنتج</value>
+  </data>
+  <data name="Product Type" xml:space="preserve">
+    <value>نوع المنتج</value>
+  </data>
+  <data name="ProductInformation" xml:space="preserve">
+    <value>معلومات المنتج</value>
+  </data>
+  <data name="ProductManagement" xml:space="preserve">
+    <value>إدارة المنتجات</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>اسم المنتج</value>
+  </data>
+  <data name="ProductNumber" xml:space="preserve">
+    <value>رقم المنتج</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="Products List" xml:space="preserve">
+    <value>قائمة المنتجات</value>
+  </data>
+  <data name="ProductsWithStock" xml:space="preserve">
+    <value>المنتجات المتوفرة بالمخزون</value>
+  </data>
+  <data name="ProductType" xml:space="preserve">
+    <value>نوع المنتج</value>
+  </data>
+  <data name="ProductTypes" xml:space="preserve">
+    <value>أنواع المنتجات</value>
+  </data>
+  <data name="Purchase Price" xml:space="preserve">
+    <value>سعر الشراء</value>
+  </data>
+  <data name="PurchasePrice" xml:space="preserve">
+    <value>سعر الشراء</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="QuickActions" xml:space="preserve">
+    <value>إجراءات سريعة</value>
+  </data>
+  <data name="QuickActionsDescription" xml:space="preserve">
+    <value>الوصول السريع إلى عمليات المستودعات الأكثر استخداماً</value>
+  </data>
+  <data name="RecentInventoryMovements" xml:space="preserve">
+    <value>أحدث حركات المخزون</value>
+  </data>
+  <data name="Reorder Level" xml:space="preserve">
+    <value>حد إعادة الطلب</value>
+  </data>
+  <data name="ReorderLevel" xml:space="preserve">
+    <value>حد إعادة الطلب</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Sale Price" xml:space="preserve">
+    <value>سعر البيع</value>
+  </data>
+  <data name="SalePrice" xml:space="preserve">
+    <value>سعر البيع</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Save Product" xml:space="preserve">
+    <value>حفظ المنتج</value>
+  </data>
+  <data name="SaveProduct" xml:space="preserve">
+    <value>حفظ المنتج</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Search by Product Name, Product Number or Barcode..." xml:space="preserve">
+    <value>البحث باسم المنتج أو رقمه أو الباركود...</value>
+  </data>
+  <data name="Select Category" xml:space="preserve">
+    <value>اختر التصنيف</value>
+  </data>
+  <data name="Select Product Type" xml:space="preserve">
+    <value>اختر نوع المنتج</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>اختار التصنيف</value>
+  </data>
+  <data name="SelectProductType" xml:space="preserve">
+    <value>اختر انواع المنتجات</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="StockAdjustments" xml:space="preserve">
+    <value>تسويات المخزون</value>
+  </data>
+  <data name="StockAlerts" xml:space="preserve">
+    <value>تنبيهات المخزون</value>
+  </data>
+  <data name="StockAlertsDescription" xml:space="preserve">
+    <value>المنتجات التي تحتاج إلى إعادة تزويد بالمخزون</value>
+  </data>
+  <data name="StockTransfers" xml:space="preserve">
+    <value>تحويل المخزون</value>
+  </data>
+  <data name="TotalCategories" xml:space="preserve">
+    <value>إجمالي التصنيفات</value>
+  </data>
+  <data name="TotalInventoryValue" xml:space="preserve">
+    <value>إجمالي قيمة المخزون</value>
+  </data>
+  <data name="TotalProducts" xml:space="preserve">
+    <value>إجمالي المنتجات</value>
+  </data>
+  <data name="TotalProductTypes" xml:space="preserve">
+    <value>إجمالي أنواع المنتجات</value>
+  </data>
+  <data name="TotalQuantity" xml:space="preserve">
+    <value>إجمالي الكمية</value>
+  </data>
+  <data name="TotalStockQuantity" xml:space="preserve">
+    <value>إجمالي كمية المخزون</value>
+  </data>
+  <data name="TotalValue" xml:space="preserve">
+    <value>إجمالي القيمة</value>
+  </data>
+  <data name="TotalWarehouses" xml:space="preserve">
+    <value>إجمالي المستودعات</value>
+  </data>
+  <data name="TransfersExcludedNote" xml:space="preserve">
+    <value>لا تشمل هذه الإجماليات عمليات التحويل بين المستودعات</value>
+  </data>
+  <data name="TransferStock" xml:space="preserve">
+    <value>تحويل المخزون</value>
+  </data>
+  <data name="TransferStockDescription" xml:space="preserve">
+    <value>نقل المخزون بين المستودعات</value>
+  </data>
+  <data name="UnknownProduct" xml:space="preserve">
+    <value>منتج غير معروف</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="View Product Details" xml:space="preserve">
+    <value>عرض تفاصيل المنتج</value>
+  </data>
+  <data name="Warehouse" xml:space="preserve">
+    <value>المستودع</value>
+  </data>
+  <data name="WarehouseCode" xml:space="preserve">
+    <value>رمز المستودع</value>
+  </data>
+  <data name="WarehouseInventorySummary" xml:space="preserve">
+    <value>ملخص مخزون المستودعات</value>
+  </data>
+  <data name="WarehouseInventorySummaryDescription" xml:space="preserve">
+    <value>كميات وقيم المخزون لكل مستودع</value>
+  </data>
+  <data name="WarehouseManagement" xml:space="preserve">
+    <value>إدارة المستودعات</value>
+  </data>
+  <data name="WarehouseName" xml:space="preserve">
+    <value>اسم المستودع</value>
+  </data>
+  <data name="Warehouses" xml:space="preserve">
+    <value>المستودعات</value>
+  </data>
+  <data name="WarehouseStocks" xml:space="preserve">
+    <value>أرصدة المخزون</value>
+  </data>
+  <data name="WarehouseStocksDescription" xml:space="preserve">
+    <value>مراجعة أرصدة المستودعات الحالية</value>
+  </data>
+  <data name="ProductsList" xml:space="preserve">
+    <value>قائمة المنتجات</value>
+  </data>
+  <data name="SearchProductsPlaceholder" xml:space="preserve">
+    <value>بحث باسم المنتج </value>
+  </data>
+  <data name="Edit Product" xml:space="preserve">
+    <value>تعديل المنتج</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="EditProduct" xml:space="preserve">
+    <value>تعديل بيانات المنتج</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>حفظ التعديل</value>
+  </data>
+  <data name="ProductDetails" xml:space="preserve">
+    <value>تفاصيل المنتج</value>
+  </data>
+  <data name="Restock" xml:space="preserve">
+    <value>إعادة تعبئة المخزون</value>
+  </data>
+  <data name="General Information" xml:space="preserve">
+    <value>المعلومات العامة</value>
+  </data>
+  <data name="Created At" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="No description available." xml:space="preserve">
+    <value>لا يوجد وصف متاح</value>
+  </data>
+  <data name="Product Images" xml:space="preserve">
+    <value>صور المنتج</value>
+  </data>
+  <data name="Select Product Images" xml:space="preserve">
+    <value>اختر صور المنتج</value>
+  </data>
+  <data name="Allowed formats: JPG, JPEG, PNG, WEBP." xml:space="preserve">
+    <value>الصيغ المسموحة: JPG, JPEG, PNG, WEBP.</value>
+  </data>
+  <data name="Maximum size: 5 MB per image." xml:space="preserve">
+    <value>الحد الأقصى: 5 ميجابايت لكل صورة.</value>
+  </data>
+  <data name="Upload Images" xml:space="preserve">
+    <value>رفع الصور</value>
+  </data>
+  <data name="Uploaded Images" xml:space="preserve">
+    <value>الصور المرفوعة</value>
+  </data>
+  <data name="Product Image" xml:space="preserve">
+    <value>صورة المنتج</value>
+  </data>
+  <data name="Primary Image" xml:space="preserve">
+    <value>الصورة الرئيسية</value>
+  </data>
+  <data name="Additional Image" xml:space="preserve">
+    <value>صورة إضافية</value>
+  </data>
+  <data name="Set as Primary" xml:space="preserve">
+    <value>تعيين كصورة رئيسية</value>
+  </data>
+  <data name="Image Description" xml:space="preserve">
+    <value>وصف الصورة</value>
+  </data>
+  <data name="Enter image description..." xml:space="preserve">
+    <value>أدخل وصف الصورة...</value>
+  </data>
+  <data name="Maximum 500 characters." xml:space="preserve">
+    <value>الحد الأقصى 500 حرف.</value>
+  </data>
+  <data name="Save Description" xml:space="preserve">
+    <value>حفظ الوصف</value>
+  </data>
+  <data name="Are you sure you want to delete this image?" xml:space="preserve">
+    <value>هل أنت متأكد من حذف هذه الصورة؟</value>
+  </data>
+  <data name="Delete Image" xml:space="preserve">
+    <value>حذف الصورة</value>
+  </data>
+  <data name="No images have been uploaded for this product yet." xml:space="preserve">
+    <value>لم يتم رفع صور لهذا المنتج حتى الآن.</value>
+  </data>
+  <data name="GeneralInformation" xml:space="preserve">
+    <value>المعلومات العامة</value>
+  </data>
+  <data name="CreatedAt" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="ProductImages" xml:space="preserve">
+    <value>صورة المنتج</value>
+  </data>
+  <data name="SelectProductImages" xml:space="preserve">
+    <value>اختر صورة المنتج</value>
+  </data>
+  <data name="AllowedImageFormats" xml:space="preserve">
+    <value>امتداد الصور المسموح بها </value>
+  </data>
+  <data name="UploadImages" xml:space="preserve">
+    <value>ارفع الصورة </value>
+  </data>
+  <data name="UploadedImages" xml:space="preserve">
+    <value>ارفع الصورة </value>
+  </data>
+  <data name="PrimaryImage" xml:space="preserve">
+    <value>الصورة الرئيسيه</value>
+  </data>
+  <data name="AdditionalImage" xml:space="preserve">
+    <value>صورة إضافية</value>
+  </data>
+  <data name="SetAsPrimary" xml:space="preserve">
+    <value>تعيين كصورة رئيسية</value>
+  </data>
+  <data name="ImageDescription" xml:space="preserve">
+    <value>وصف الصورة</value>
+  </data>
+  <data name="EnterImageDescription" xml:space="preserve">
+    <value>ادخل وصف الصورة</value>
+  </data>
+  <data name="Maximum500Characters" xml:space="preserve">
+    <value>الحد الأقصى 500 حرف</value>
+  </data>
+  <data name="SaveDescription" xml:space="preserve">
+    <value>حفظ الوصف</value>
+  </data>
+  <data name="DeleteImage" xml:space="preserve">
+    <value>حذف الصورة</value>
+  </data>
+  <data name="CategoriesList" xml:space="preserve">
+    <value>قائمة التصنيفات</value>
+  </data>
+  <data name="AddCategory" xml:space="preserve">
+    <value>اضافة منتج</value>
+  </data>
+  <data name="CategoryName" xml:space="preserve">
+    <value>اسم التصنيف</value>
+  </data>
+  <data name="AddNewCategory" xml:space="preserve">
+    <value>اضافة تصنيف جديد</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>تعديل بيانات التصنيف</value>
+  </data>
+  <data name="ProductTypesList" xml:space="preserve">
+    <value>قائمة أنواع المنتجات</value>
+  </data>
+  <data name="AddProductType" xml:space="preserve">
+    <value>إضافة نوع منتج</value>
+  </data>
+  <data name="ProductTypeName" xml:space="preserve">
+    <value>اسم نوع المنتج</value>
+  </data>
+  <data name="AddNewProductType" xml:space="preserve">
+    <value>اضافة نوع منتج</value>
+  </data>
+  <data name="EnterDescription" xml:space="preserve">
+    <value>ادخل وصف نوع المنتج</value>
+  </data>
+  <data name="EnterProductTypeName" xml:space="preserve">
+    <value>ادخل اسم نوع المنتج</value>
+  </data>
+  <data name="EditProductType" xml:space="preserve">
+    <value>تعديل نوع المنتج</value>
+  </data>
+  <data name="ManageYourWarehouses" xml:space="preserve">
+    <value>إدارة المستودعات الخاصة بك</value>
+  </data>
+  <data name="AddWarehouse" xml:space="preserve">
+    <value>إضافة مستودع</value>
+  </data>
+  <data name="WarehousesList" xml:space="preserve">
+    <value>قائمة المستودعات</value>
+  </data>
+  <data name="CreateNewWarehouse" xml:space="preserve">
+    <value>إنشاء مستودع جديد</value>
+  </data>
+  <data name="WarehouseInformation" xml:space="preserve">
+    <value>معلومات المستودع</value>
+  </data>
+  <data name="BackToWarehouses" xml:space="preserve">
+    <value>العودة إلى المستودعات</value>
+  </data>
+  <data name="EnterWarehouseCode" xml:space="preserve">
+    <value>أدخل رمز المستودع</value>
+  </data>
+  <data name="EnterWarehouseName" xml:space="preserve">
+    <value>أدخل اسم المستودع</value>
+  </data>
+  <data name="EnterCity" xml:space="preserve">
+    <value>أدخل المدينة</value>
+  </data>
+  <data name="EnterAddress" xml:space="preserve">
+    <value>أدخل العنوان</value>
+  </data>
+  <data name="EnterWarehouseDescription" xml:space="preserve">
+    <value>أدخل وصف المستودع</value>
+  </data>
+  <data name="SaveWarehouse" xml:space="preserve">
+    <value>حفظ المستودع</value>
+  </data>
+  <data name="EditWarehouse" xml:space="preserve">
+    <value>تعديل المستودع</value>
+  </data>
+  <data name="UpdateWarehouseInformation" xml:space="preserve">
+    <value>تحديث معلومات المستودع</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>المدينه</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="UpdateWarehouse" xml:space="preserve">
+    <value>تحديث المستودع</value>
+  </data>
+  <data name="ViewAndManageWarehouseQuantities" xml:space="preserve">
+    <value>عرض وإدارة كميات المنتجات في المستودعات</value>
+  </data>
+  <data name="SearchProduct" xml:space="preserve">
+    <value>البحث عن منتج</value>
+  </data>
+  <data name="WarehouseStockList" xml:space="preserve">
+    <value>قائمة أرصدة المستودعات</value>
+  </data>
+  <data name="StockAdjustment" xml:space="preserve">
+    <value>تسوية المخزون</value>
+  </data>
+  <data name="AddOpeningStock" xml:space="preserve">
+    <value>إضافة رصيد افتتاحي</value>
+  </data>
+  <data name="WarehouseTransfer" xml:space="preserve">
+    <value>تحويل بين المستودعات</value>
+  </data>
+  <data name="MovementHistory" xml:space="preserve">
+    <value>سجل الحركات</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>آخر تحديث</value>
+  </data>
+  <data name="AllWarehouses" xml:space="preserve">
+    <value>جميع المستودعات</value>
+  </data>
+  <data name="SearchProductByNameNumberOrBarcode" xml:space="preserve">
+    <value>ابحث باسم المنتج أو رقمه أو الباركود...</value>
+  </data>
+  <data name="AddInitialProductQuantitiesToWarehouse" xml:space="preserve">
+    <value>إضافة الكميات الأولية للمنتجات إلى المستودع</value>
+  </data>
+  <data name="OpeningStockInformation" xml:space="preserve">
+    <value>معلومات الرصيد الافتتاحي</value>
+  </data>
+  <data name="BackToStocks" xml:space="preserve">
+    <value>العودة إلى أرصدة المستودعات</value>
+  </data>
+  <data name="SelectProduct" xml:space="preserve">
+    <value>اختر المنتج</value>
+  </data>
+  <data name="SelectWarehouse" xml:space="preserve">
+    <value>اختر المستودع</value>
+  </data>
+  <data name="OpeningQuantity" xml:space="preserve">
+    <value>الكمية الافتتاحية</value>
+  </data>
+  <data name="BatchNumber" xml:space="preserve">
+    <value>رقم الدفعة</value>
+  </data>
+  <data name="LeaveEmptyToGenerateBatchNumber" xml:space="preserve">
+    <value>اتركه فارغًا لإنشاء رقم الدفعة تلقائيًا</value>
+  </data>
+  <data name="ManufactureDate" xml:space="preserve">
+    <value>تاريخ التصنيع</value>
+  </data>
+  <data name="ExpiryDate" xml:space="preserve">
+    <value>تاريخ انتهاء الصلاحية</value>
+  </data>
+  <data name="ReferenceNumber" xml:space="preserve">
+    <value>الرقم المرجعي</value>
+  </data>
+  <data name="EnterReferenceNumber" xml:space="preserve">
+    <value>ادخل الرقم المرجعي </value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="AdditionalNotes" xml:space="preserve">
+    <value>اضافه ملاحظه</value>
+  </data>
+  <data name="BatchNumberAutoGenerateNote" xml:space="preserve">
+    <value>سيتم إنشاء رقم الدفعة تلقائيًا إذا تُرك الحقل فارغًا</value>
+  </data>
+  <data name="Please enter a value greater than or equal to 0.001." xml:space="preserve">
+    <value>يرجى إدخال قيمة أكبر من أو تساوي 0.001.</value>
+  </data>
+  <data name="SaveOpeningStock" xml:space="preserve">
+    <value>حفظ الرصيد الافتتاحي</value>
+  </data>
+  <data name="WarehouseStockDetails" xml:space="preserve">
+    <value>تفاصيل رصيد المستودع</value>
+  </data>
+  <data name="ProductStockBatchesAndMovementHistory" xml:space="preserve">
+    <value>دفعات مخزون المنتج وسجل حركاته</value>
+  </data>
+  <data name="StockInformation" xml:space="preserve">
+    <value>معلومات المخزون</value>
+  </data>
+  <data name="BackToWarehouseStocks" xml:space="preserve">
+    <value>العودة إلى أرصدة المستودعات</value>
+  </data>
+  <data name="ProductBatches" xml:space="preserve">
+    <value>دفعات المنتج</value>
+  </data>
+  <data name="InventoryMovementHistory" xml:space="preserve">
+    <value>سجل حركات المخزون</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>الاتجاه</value>
+  </data>
+  <data name="MovementDate" xml:space="preserve">
+    <value>تاريخ الحركة</value>
+  </data>
+  <data name="NewStockAdjustment" xml:space="preserve">
+    <value>تسوية مخزون جديدة</value>
+  </data>
+  <data name="AdjustmentType" xml:space="preserve">
+    <value> نوع التسوية</value>
+  </data>
+  <data name="SelectAdjustmentType" xml:space="preserve">
+    <value>اختر نوع التسوية</value>
+  </data>
+  <data name="EnterAdjustmentNotes" xml:space="preserve">
+    <value>أدخل ملاحظات التسوية</value>
+  </data>
+  <data name="SaveAdjustment" xml:space="preserve">
+    <value>حفظ التسوية</value>
+  </data>
+  <data name="StockTransfer" xml:space="preserve">
+    <value>تحويل المخزون</value>
+  </data>
+  <data name="NewStockTransfer" xml:space="preserve">
+    <value>تحويل مخزون جديد</value>
+  </data>
+  <data name="SourceWarehouse" xml:space="preserve">
+    <value>المستودع المصدر</value>
+  </data>
+  <data name="DestinationWarehouse" xml:space="preserve">
+    <value>المستودع المستلم</value>
+  </data>
+  <data name="SelectSourceWarehouse" xml:space="preserve">
+    <value>اختر المستودع المصدر</value>
+  </data>
+  <data name="SelectDestinationWarehouse" xml:space="preserve">
+    <value>اختر المستودع المستلم</value>
+  </data>
+  <data name="EnterTransferNotes" xml:space="preserve">
+    <value>أدخل ملاحظات التحويل</value>
+  </data>
+  <data name="View all inventory movements in the system." xml:space="preserve">
+    <value>عرض جميع حركات المخزون في النظام.</value>
+  </data>
+  <data name="Product name, number, batch or reference..." xml:space="preserve">
+    <value>اسم المنتج أو رقمه أو رقم الدفعة أو الرقم المرجعي...</value>
+  </data>
+  <data name="ViewAllInventoryMovements" xml:space="preserve">
+    <value>عرض جميع حركات المخزون</value>
+  </data>
+  <data name="SearchAndFilterMovements" xml:space="preserve">
+    <value>البحث وتصفية الحركات</value>
+  </data>
+  <data name="SearchMovementsPlaceholder" xml:space="preserve">
+    <value>ابحث باسم المنتج أو رقمه أو رقم الدفعة أو الرقم المرجعي...</value>
+  </data>
+  <data name="AllMovementTypes" xml:space="preserve">
+    <value>جميع أنواع الحركات</value>
+  </data>
+  <data name="FromDate" xml:space="preserve">
+    <value>من تاريخ</value>
+  </data>
+  <data name="ToDate" xml:space="preserve">
+    <value>الى تاريخ</value>
+  </data>
+  <data name="Total Movements" xml:space="preserve">
+    <value>أجمالي الحركات</value>
+  </data>
+  <data name="TotalMovements" xml:space="preserve">
+    <value>أجمالي الحركات</value>
+  </data>
+  <data name="MovementRecords" xml:space="preserve">
+    <value>سجلات الحركات</value>
+  </data>
+  <data name="ExportToExcel" xml:space="preserve">
+    <value>تصدير إلى Excel</value>
+  </data>
+  <data name="ExportToPDF" xml:space="preserve">
+    <value>تصدير الى Pdf</value>
+  </data>
+  <data name="SourceBatch" xml:space="preserve">
+    <value>الدفعة المصدر</value>
+  </data>
+  <data name="DestinationBatch" xml:space="preserve">
+    <value>الدفعة الوجهة</value>
+  </data>
+  <data name="ViewCurrentInventoryValueBasedOnPurchasePrices" xml:space="preserve">
+    <value>عرض القيمة الحالية للمخزون بناءً على أسعار الشراء.</value>
+  </data>
+  <data name="ReportFilters" xml:space="preserve">
+    <value>فلاتر التقرير</value>
+  </data>
+  <data name="AllProducts" xml:space="preserve">
+    <value>جميع المنتجات</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="InventoryValuationDetails" xml:space="preserve">
+    <value>تفاصيل تقييم المخزون</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>ألاجمالي</value>
+  </data>
+  <data name="ExportExcel" xml:space="preserve">
+    <value>تصدير الى أكسيل </value>
+  </data>
+  <data name="WMS Dashboard" xml:space="preserve">
+    <value>لوحة تحكم نظام إدارة المستودعات</value>
+  </data>
+  <data name="WMSDashboard" xml:space="preserve">
+    <value>لوحة تحكم نظام إدارة المستودعات</value>
+  </data>
+  <data name="WelcomeToWarehouseManagementSystem" xml:space="preserve">
+    <value>مرحباً بك في نظام إدارة المستودعات</value>
+  </data>
+  <data name="ManageYourWarehouseEfficiently" xml:space="preserve">
+    <value>أدر مستودعك بكفاءة</value>
+  </data>
+  <data name="RecentActivities" xml:space="preserve">
+    <value>الأنشطة الأخيرة</value>
+  </data>
+  <data name="RegisteredProducts" xml:space="preserve">
+    <value>المنتجات المسجلة</value>
+  </data>
+  <data name="TotalSales" xml:space="preserve">
+    <value>إجمالي المبيعات</value>
+  </data>
+  <data name="TotalPurchases" xml:space="preserve">
+    <value>إجمالي المشتريات</value>
+  </data>
+  <data name="ActiveWarehouses" xml:space="preserve">
+    <value>المستودعات النشطة</value>
+  </data>
+  <data name="CompletedSales" xml:space="preserve">
+    <value>المبيعات المكتملة</value>
+  </data>
+  <data name="PurchaseRecords" xml:space="preserve">
+    <value>سجلات المشتريات</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>المستخدم </value>
+  </data>
+  <data name="ActivityDescription" xml:space="preserve">
+    <value>وصف النشاط</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>النشاط</value>
+  </data>
+  <data name="TransferProductsBetweenWarehouses" xml:space="preserve">
+    <value>تحويل المنتجات بين المستودعات</value>
+  </data>
+  <data name="TransferInformation" xml:space="preserve">
+    <value>معلومات التحويل</value>
+  </data>
+  <data name="TransferQuantity" xml:space="preserve">
+    <value>كمية التحويل</value>
+  </data>
+  <data name="ExecuteTransfer" xml:space="preserve">
+    <value>تنفيذ التحويل</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطاء</value>
+  </data>
+  <data name="AnErrorOccurredWhileProcessingYourRequest" xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك.</value>
+  </data>
+  <data name="RequestId" xml:space="preserve">
+    <value>رقم الطلب </value>
+  </data>
+  <data name="DevelopmentMode" xml:space="preserve">
+    <value>وضع التطوير </value>
+  </data>
+  <data name="DevelopmentModeDescription" xml:space="preserve">
+    <value>يؤدي التبديل إلى بيئة التطوير إلى عرض معلومات أكثر تفصيلاً عن الخطأ الذي حدث.</value>
+  </data>
+  <data name="DevelopmentWarning" xml:space="preserve">
+    <value>يجب عدم تفعيل بيئة التطوير للتطبيقات المنشورة.</value>
+  </data>
+  <data name="DevelopmentWarningDescription" xml:space="preserve">
+    <value>قد يؤدي ذلك إلى عرض معلومات حساسة من الاستثناءات للمستخدمين النهائيين.</value>
+  </data>
+  <data name="LocalDebuggingInstructions" xml:space="preserve">
+    <value>لتصحيح الأخطاء محلياً، قم بتفعيل بيئة التطوير عن طريق ضبط متغير البيئة</value>
+  </data>
+  <data name="SetEnvironmentToDevelopment" xml:space="preserve">
+    <value>على القيمة Development ثم أعد تشغيل التطبيق.</value>
+  </data>
+  <data name="BatchNumberOptional" xml:space="preserve">
+    <value>رقم الدفعة (اختياري)</value>
+  </data>
+  <data name="ProductNameRequired" xml:space="preserve">
+    <value>اسم المنتج مطلوب.</value>
+  </data>
+  <data name="ProductNameMaxLength" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز اسم المنتج 150 حرفاً.</value>
+  </data>
+  <data name="The CategoryId field is required" xml:space="preserve">
+    <value>حقل التصنيف مطلوب</value>
+  </data>
+  <data name="The ProductTypeId field is required" xml:space="preserve">
+    <value>حقل نوع المنتج مطلوب</value>
+  </data>
+  <data name="The CategoryId field is required." xml:space="preserve">
+    <value>حقل التصنيف مطلوب.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>حقل 0 مطلوب.</value>
+  </data>
+  <data name="NoDescriptionAvailable" xml:space="preserve">
+    <value>لا يوجد وصف متاح.</value>
+  </data>
+  <data name="NoProductImagesUploaded" xml:space="preserve">
+    <value>لم يتم رفع أي صور للمنتج.</value>
+  </data>
+  <data name="MaximumSizePerImage" xml:space="preserve">
+    <value>الحد الأقصى لحجم كل صورة</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمين</value>
+  </data>
+  <data name="UsersList" xml:space="preserve">
+    <value>قائمة المستخدمين</value>
+  </data>
+  <data name="SearchUsersPlaceholder" xml:space="preserve">
+    <value>ابحث بالاسم أو اسم المستخدم أو البريد الإلكتروني</value>
+  </data>
+  <data name="NoUsersFound" xml:space="preserve">
+    <value>لايوجد مستخدمين</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الاكتروني</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>الاسم كامل </value>
+  </data>
+  <data name="CreateUser" xml:space="preserve">
+    <value>انشاء مستخدم</value>
+  </data>
+  <data name="CreateUserDescription" xml:space="preserve">
+    <value>أدخل بيانات المستخدم الجديد وحدد دوره في النظام.</value>
+  </data>
+  <data name="UserInformation" xml:space="preserve">
+    <value>بيانات المستخدم</value>
+  </data>
+  <data name="BackToUsers" xml:space="preserve">
+    <value>العودة إلى المستخدمين</value>
+  </data>
+  <data name="EnterFullName" xml:space="preserve">
+    <value>ادخل الاسم كامل</value>
+  </data>
+  <data name="EnterEmail" xml:space="preserve">
+    <value>ادخل البريد الاكتروني</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>اعادة كتابه كلمة المرور</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>الدور</value>
+  </data>
+  <data name="SelectRole" xml:space="preserve">
+    <value>اختر الدور</value>
+  </data>
+  <data name="Passwords must have at least one non alphanumeric character." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل (مثل @ أو # أو !).</value>
+  </data>
+  <data name="Edit User" xml:space="preserve">
+    <value>تعديل المستخدم</value>
+  </data>
+  <data name="Edit user information" xml:space="preserve">
+    <value>تعديل بيانات المستخدم</value>
+  </data>
+  <data name="EditUser" xml:space="preserve">
+    <value>تعديل المستخدم</value>
+  </data>
+  <data name="EditUserDescription" xml:space="preserve">
+    <value>تعديل بيانات المستخدم</value>
+  </data>
+  <data name="User activated successfully" xml:space="preserve">
+    <value>تم تفعيل المستخدم بنجاح</value>
+  </data>
+  <data name="User deactivated successfully" xml:space="preserve">
+    <value>تم تعطيل المستخدم بنجاح</value>
+  </data>
+  <data name="Do you want to activate this user?" xml:space="preserve">
+    <value>هل تريد تفعيل هذا المستخدم؟</value>
+  </data>
+  <data name="Do you want to deactivate this user?" xml:space="preserve">
+    <value>هل تريد تعطيل هذا المستخدم؟</value>
+  </data>
+</root>

@@ -1,0 +1,248 @@
+﻿
+@using Microsoft.Extensions.Localization
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@model WMS.Web.ViewModels.WarehouseTransfers.WarehouseTransferViewModel
+
+@inject IStringLocalizer<WMS.Web.SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["WarehouseTransfer"];
+}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-arrow-left-right me-2"></i>
+                @Localizer["WarehouseTransfer"]
+            </h2>
+            <p class="text-muted mb-0">
+                @Localizer["TransferProductsBetweenWarehouses"]
+            </p>
+        </div>
+
+        <a asp-controller="WarehouseStocks"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            @Localizer["BackToWarehouseStocks"]
+        </a>
+    </div>
+
+    <!-- Transfer Form Card -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                @Localizer["TransferInformation"]
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="WarehouseTransfers"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- Hidden operation key to prevent duplicate submissions -->
+                <input type="hidden" asp-for="OperationKey" />
+
+                <!-- General validation errors -->
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger"
+                     role="alert">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Product -->
+                    <div class="col-md-12">
+                        <label asp-for="ProductId"
+                               class="form-label fw-semibold">
+                            @Localizer["Product"]
+                        </label>
+
+                        <select asp-for="ProductId"
+                                class="form-select"
+                                asp-items="@(new SelectList(ViewBag.Products, "Id", "Name"))">
+
+                            <option value="">-- @Localizer["SelectProduct"] --</option>
+
+                        </select>
+
+                        <span asp-validation-for="ProductId"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <!-- Source Warehouse -->
+                    <div class="col-md-6">
+                        <label asp-for="SourceWarehouseId"
+                               class="form-label fw-semibold">
+                            @Localizer["SourceWarehouse"]
+                        </label>
+
+                        <select asp-for="SourceWarehouseId"
+                                class="form-select warehouse-select"
+                                asp-items="@(new SelectList(ViewBag.Warehouses, "Id", "Name"))">
+
+                            <option value="">-- @Localizer["SelectSourceWarehouse"] --</option>
+
+                        </select>
+
+                        <span asp-validation-for="SourceWarehouseId"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <!-- Destination Warehouse -->
+                    <div class="col-md-6">
+                        <label asp-for="DestinationWarehouseId"
+                               class="form-label fw-semibold">
+                            @Localizer["DestinationWarehouse"]
+                        </label>
+
+                        <select asp-for="DestinationWarehouseId"
+                                class="form-select warehouse-select"
+                                asp-items="@(new SelectList(ViewBag.Warehouses, "Id", "Name"))">
+
+                            <option value="">-- @Localizer["SelectDestinationWarehouse"] --</option>
+
+                        </select>
+
+                        <span asp-validation-for="DestinationWarehouseId"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="col-md-6">
+                        <label asp-for="Quantity"
+                               class="form-label fw-semibold">
+                            @Localizer["TransferQuantity"]
+                        </label>
+
+                        <input asp-for="Quantity"
+                               type="number"
+                               step="0.001"
+                               min="0.001"
+                               class="form-control"
+                               placeholder="@Localizer["EnterQuantity"]" />
+
+                        <span asp-validation-for="Quantity"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <!-- Reference Number -->
+                    <div class="col-md-6">
+                        <label asp-for="ReferenceNumber"
+                               class="form-label fw-semibold">
+                            @Localizer["ReferenceNumber"]
+                            <span class="text-muted">(@Localizer["Optional"])</span>
+                        </label>
+
+                        <input asp-for="ReferenceNumber"
+                               class="form-control"
+                               placeholder="@Localizer["EnterReferenceNumber"]" />
+
+                        <span asp-validation-for="ReferenceNumber"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="col-md-12">
+                        <label asp-for="Notes"
+                               class="form-label fw-semibold">
+                            @Localizer["Notes"]
+                            <span class="text-muted">(@Localizer["Optional"])</span>
+                        </label>
+
+                        <textarea asp-for="Notes"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="@Localizer["EnterTransferNotes"]"></textarea>
+
+                        <span asp-validation-for="Notes"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- Form Actions -->
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-controller="WarehouseStocks"
+                       asp-action="Index"
+                       class="btn btn-light border">
+                        @Localizer["Cancel"]
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-arrow-left-right me-1"></i>
+                        @Localizer["ExecuteTransfer"]
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Prevent selecting the same warehouse as source and destination.
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sourceWarehouse =
+                document.getElementById("SourceWarehouseId");
+
+            const destinationWarehouse =
+                document.getElementById("DestinationWarehouseId");
+
+            function validateWarehouses() {
+
+                const sourceId = sourceWarehouse.value;
+                const destinationId = destinationWarehouse.value;
+
+                if (sourceId !== "" &&
+                    destinationId !== "" &&
+                    sourceId === destinationId) {
+
+                    destinationWarehouse.setCustomValidity(
+                        '@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer["SourceAndDestinationWarehousesMustBeDifferent"].Value))'
+                    );
+
+                } else {
+
+                    destinationWarehouse.setCustomValidity("");
+                }
+            }
+
+            sourceWarehouse.addEventListener(
+                "change",
+                validateWarehouses
+            );
+
+            destinationWarehouse.addEventListener(
+                "change",
+                validateWarehouses
+            );
+        });
+    </script>
+}
