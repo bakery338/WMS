@@ -32,6 +32,22 @@ WMS is a web-based application designed to simplify warehouse and inventory mana
 - **Concurrency Protection:** Use database transactions and SQL Server application locks to protect stock operations.
 - **Duplicate Operation Protection:** Prevent duplicate inventory transactions.
 
+## Dashboard Screenshots
+
+The following screenshots show the WMS dashboard interface:
+
+![Dashboard Screenshot 1](1.png)
+
+![Dashboard Screenshot 2](2.png)
+
+![Dashboard Screenshot 3](3.png)
+
+![Dashboard Screenshot 4](4.png)
+
+![Dashboard Screenshot 5](5.png)
+
+![Dashboard Screenshot 6](6.png)
+
 ## Architecture
 
 The solution is organized into four main projects:
